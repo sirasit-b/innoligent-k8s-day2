@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sales-api
+  namespace: innolab
+  labels:
+    app: sales-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: sales-api
+  template:
+    metadata:
+      labels:
+        app: sales-api
+    spec:
+      containers:
+        - name: sales-api
+          image: sales-api:1.0.0
+          ports:
+            - containerPort: 8000

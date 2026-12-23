@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sales-api-bad
+  namespace: innolab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sales-api-bad
+  template:
+    metadata:
+      labels:
+        app: sales-api-bad
+    spec:
+      containers:
+        - name: sales-api
+          image: sales-api:2.0.0
+          envFrom:
+            - configMapRef:
+                name: app-config
+          env:
+            - name: DB_PASSWORD
+              value: wrong-password
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            periodSeconds: 5

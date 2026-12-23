@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: daily-report, namespace: innolab}
+spec:
+  schedule: "0 0 * * *"        # ทุกวัน 00:00
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: report
+              image: curlimages/curl:8.11.1
+              args: ["http://sales-api/reports/daily"]

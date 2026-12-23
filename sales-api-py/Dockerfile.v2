@@ -1,0 +1,2 @@
+FROM sales-api:1.0.0
+ENV APP_VERSION=2.0.0

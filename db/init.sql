@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS sales (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  product VARCHAR(100) NOT NULL,
+  qty INT NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  paid TINYINT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+INSERT INTO sales(product, qty, price) VALUES ('Sensor A', 2, 1500.00), ('PLC Module', 1, 12900.00), ('Cable 5m', 10, 120.00);
